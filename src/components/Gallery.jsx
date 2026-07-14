@@ -10,12 +10,23 @@ const mockPhotos = [
 	{ id: 6, imageUrl: "https://picsum.photos/400/400?random=6", tags: ['desert' , 'sand'] },
 ];
 
-const Gallery = ({ images }) => {
+const Gallery = ({ query }) => {
 	const [photos, setPhotos] = useState(mockPhotos);
+
+	const filteredPhotos = photos.filter(photo => {
+		const searchIsEmpty = !query;
+		if (searchIsEmpty) return true;
+
+		const matchesTag = photo.tags.some( tag =>{
+			return tag.includes(query.toLowerCase());
+		});
+
+		return matchesTag;
+	});
 
 	return (
 		<section className="gallery">
-			{photos.map((photo) => (
+			{filteredPhotos.map((photo) => (
 				<div className="item" key={photo.id}>
 					<img src={photo.imageUrl} className="item-img" alt={photo.tags.join(', ')} />
 				</div>
