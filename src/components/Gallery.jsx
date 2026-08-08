@@ -3,7 +3,7 @@ import supabase from "../supabaseClient";
 
 
 
-const Gallery = ({ query }) => {
+const Gallery = ({ query, refreshCount }) => {
 	const [photos, setPhotos] = useState([]);
 
 	useEffect(() => {
@@ -21,7 +21,7 @@ const Gallery = ({ query }) => {
 		};
 
 		fetchPhotos();
-	}, []);
+	}, [refreshCount]);
 
 	const filteredPhotos = photos.filter(photo => {
 		const searchIsEmpty = !query;

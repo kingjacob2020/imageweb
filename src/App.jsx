@@ -6,17 +6,22 @@ import Upload from './components/Upload.jsx';
 
 function App() {
   const [query, setQuery] = useState('');
+  const [refreshCount, setRefreshCount] = useState(0);
 
   const handleSearch = (searchQuery) => {
     setQuery(searchQuery);
+  };
+
+  const handleUploadComplete = () => {
+    setRefreshCount(refreshCount+1);
   };
 
   return (
     <div className="App">
       <Nav query={query} onSearch={handleSearch} />
       <div className="container">
-      <Upload />
-      <Gallery query={query} />
+      <Upload onUploadComplete={handleUploadComplete} />
+      <Gallery query={query} refreshCount={refreshCount} />
       </div>
     </div>
   );

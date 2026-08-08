@@ -6,7 +6,7 @@ import supabase from "../supabaseClient";
 
 
 
-const Upload = () => {
+const Upload = ({ onUploadComplete }) => {
 
     const handleUpload = async (event) => {
         const file = event.target.files[0];
@@ -31,6 +31,8 @@ const Upload = () => {
             url: urlData.publicUrl,
             tags: 'untagged'
         });
+
+        onUploadComplete();
     };
 
 
@@ -38,6 +40,7 @@ const Upload = () => {
     return (
         <input type="file" accept="image/*" onChange={handleUpload} />
     );
+    
 };
 
 export default Upload;
