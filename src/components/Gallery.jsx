@@ -9,15 +9,14 @@ const Gallery = ({ query, refreshCount }) => {
 	useEffect(() => {
 	// Fetch photos from Supabase and update the state
 		const fetchPhotos = async () => {
-			try {
 				const { data, error } = await supabase.from('photos').select('*');
 
-				if (error) throw error;
-				setPhotos(data);
-			} 
-				catch (error) {
-				console.error('Error fetching photos:', error);
-			}
+				if (error) {
+					console.error('Error fetching photos:', error);
+					return;
+				}
+
+			setPhotos(data);
 		};
 
 		fetchPhotos();
@@ -27,7 +26,8 @@ const Gallery = ({ query, refreshCount }) => {
 		const searchIsEmpty = !query;
 		if (searchIsEmpty) return true;
 
-		const matchesTag = photo.tags.includes(query.toLowerCase());
+		const tagList = photo.tags.toLowerCase().split(',').map(tag => tag.trim());
+		const matchesTag = tagList.some(tag => tag.includes(query.toLowerCase()));
 
 		return matchesTag;
 	});
