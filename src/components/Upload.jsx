@@ -27,10 +27,18 @@ const Upload = ({ onUploadComplete }) => {
         .from('photos')
         .getPublicUrl(fileName);
 
-        await supabase.from('photos').insert({
+
+
+
+        const { error: insertError } = await supabase.from('photos').insert({
             url: urlData.publicUrl,
             tags: 'untagged'
         });
+
+        if (insertError) {
+            console.error('Error inserting photo:', insertError);
+            return;
+        }
 
         onUploadComplete();
     };
