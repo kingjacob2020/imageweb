@@ -8,7 +8,7 @@ This is the record of the front-end work on ImageWeb, started 2026-11-27. It's k
 
 - **Saved first:** the code as it was before any front-end work (section 2).
 - **Mock made:** a design mock in Claude Design covering round 1 (section 5): https://claude.ai/artifact/FoKouHGAorJidydUyR7xvd. It's private to you unless you share it from its Share menu.
-- **Mock approved:** you said "Looks good, build it". Items are being built one at a time, with a pause after each. Items 1 to 5 (round 1) are built (section 6). At your request ("just build each item step by step no stops") items 3 to 5 were built back to back without pausing.
+- **Mock approved:** the design was approved. Items are being built one at a time, with a pause after each. Items 1 to 5 (round 1) are built (section 6). At the owner's request (no stops) items 3 to 5 were built back to back without pausing.
 - **Checkpoint commit:** drafted, waiting for your OK (section 3).
 
 ---
@@ -367,7 +367,7 @@ Once those are in, I'll re-run the test on the throwaway photo. It's the only on
 
 ### Item 8, follow-up: permissions added and delete re-tested
 
-**The SQL was run for you** (you said "you run it. i cant for now" and "claude in chrome"). The built-in browser wasn't signed in to Supabase, so it was run in your Chrome, in the `imageweb` project's SQL editor, with exactly the two statements shown above, typed in as one line. Supabase answered "Success. No rows returned." The query is saved as "Untitled query" in that project's SQL editor. To undo it:
+**The SQL was run for you** (the owner could not run it at that point and chose Claude in Chrome). The built-in browser wasn't signed in to Supabase, so it was run in your Chrome, in the `imageweb` project's SQL editor, with exactly the two statements shown above, typed in as one line. Supabase answered "Success. No rows returned." The query is saved as "Untitled query" in that project's SQL editor. To undo it:
 ```sql
 drop policy "Allow delete photos" on public.photos;
 drop policy "Allow delete photo files" on storage.objects;
@@ -411,7 +411,7 @@ The network was faked in the page so that no real data changed:
 
 ### Item 8, resolved (2026-11-29): third permission added, delete works end to end
 
-**You said "Yes, add it", and it was run in your Chrome**, in the `imageweb` project's SQL editor, as one line. Supabase answered "Success. No rows returned."
+**The addition was approved and run in Chrome**, in the `imageweb` project's SQL editor, as one line. Supabase answered "Success. No rows returned."
 ```sql
 create policy "Allow list photo files" on storage.objects
   for select to anon using (bucket_id = 'photos');
