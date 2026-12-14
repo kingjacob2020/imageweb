@@ -6,8 +6,8 @@ Started 2026-12-14. This file does two jobs:
 2. **Part B:** one master log of every decision made on the project so far, in one place. The details and the line-by-line explanations stay in the other worklogs, which each entry points to.
 
 **How to read the labels.** Every decision here is one of three kinds, and the label says which:
-- **You decided** = you said it in your own words.
-- **You accepted** = Claude recommended it and you said yes (including "use all recommendations").
+- **Decided** = chosen by the project owner.
+- **Accepted** = Claude recommended it and the owner agreed (including agreeing to all recommendations at once).
 - **ASSUMED** = Claude proposed an answer to fill a gap, as you allowed ("if we don't have decisions made you can make up questions and answers"). **Nothing marked ASSUMED is settled until you confirm it.**
 
 Related files: [auto-tagging-worklog.md](auto-tagging-worklog.md), [frontend-worklog.md](frontend-worklog.md), [../CONTEXT.md](../CONTEXT.md), [adr/0001-tags-as-comma-separated-text.md](adr/0001-tags-as-comma-separated-text.md).
@@ -35,9 +35,9 @@ All three leave out `.env` files, `node_modules`, `.git` and `dist`. Made with `
 
 ## A3. Decisions you made about deploying
 
-| # | Question | Your answer | What it means |
+| # | Question | Decision | What it means |
 |---|---|---|---|
-| D-Q1 | How to handle security before going public (options a to d) | **"I just need it live for a demo."** You didn't pick one of the four options, so this is a **partly open** answer: see G1 and G2 below. | A demo means other people open the link. That matters because a login-protected preview (option d) can only be opened by someone signed in to your Vercel account. |
+| D-Q1 | How to handle security before going public (options a to d) | **Live for a demo.** None of the four options was picked, so this is a **partly open** answer: see G1 and G2 below. | A demo means other people open the link. That matters because a login-protected preview (option d) can only be opened by someone signed in to your Vercel account. |
 | D-Q2 | Order of work | **Yes**: front end first, the `/tag` function afterwards | Live Supabase gets checked first. Tagging comes once there's a key. |
 | D-Q3 | Local development after `TAG_URL` becomes `/api/tag` | **Ok**: use a small Vite proxy setting | Running locally keeps working as it does today. |
 | D-Q4 | Documentation | **Yes**: this file, "the log of all our decisions so far" | Part B. |
@@ -45,12 +45,12 @@ All three leave out `.env` files, `node_modules`, `.git` and `dist`. Made with `
 
 ## A4. Open questions, grilled (all 11 answers CONFIRMED by you on 2026-12-14)
 
-Run in the grill-with-docs style: each question has a recommended answer. **You replied "yeah confirm all of them" on 2026-12-14, so every answer below is now your decision.** Confirming them changes nothing outside this folder: each action that touches Supabase, your machine or Vercel still gets its own yes (section A5). Change any answer and the plan changes with it. Each one lists what it would affect.
+Run in the grill-with-docs style: each question has a recommended answer. **All answers below were confirmed on 2026-12-14 and are now decisions.** Confirming them changes nothing outside this folder: each action that touches Supabase, your machine or Vercel still gets its own yes (section A5). Change any answer and the plan changes with it. Each one lists what it would affect.
 
 ---
 
 ❓ **G1: Who opens the demo link, and for how long?**
-Your answer "live for a demo" suggests other people (classmates, an interviewer, a client) will open the link. A Vercel preview with Deployment Protection on (the default I'd checked for) can only be opened by someone signed in to your Vercel account, which would block them. So the choice is: public URL for the demo window, or keep it protected and screen-share.
+The goal of a live demo suggests other people (classmates, an interviewer, a client) will open the link. A Vercel preview with Deployment Protection on (the default I'd checked for) can only be opened by someone signed in to your Vercel account, which would block them. So the choice is: public URL for the demo window, or keep it protected and screen-share.
 
 ➡️ **CONFIRMED 2026-12-14:** a public URL, kept up only for the demo, then taken down (G3). Others can open it without signing in. This is what makes G2 matter.
 
@@ -167,7 +167,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 ### Step 3 done: delete and list policies dropped (2026-12-14)
 
 - **Your yes:** "Yes, drop them", after the plan was confirmed.
-- **Delay:** the imageweb project was in a restore ("Coming up...", then "Restoration in progress") and the SQL Editor was disabled. We waited until you said "good now". The restore had caused a 40 to 47% request success rate for the previous hour.
+- **Delay:** the imageweb project was in a restore ("Coming up...", then "Restoration in progress") and the SQL Editor was disabled. We waited until the restore finished. The restore had caused a 40 to 47% request success rate for the previous hour.
 - **Before:** a read-only query on `pg_policies` returned 3 rows: all three policies existed.
 - **Run in the SQL editor (your Chrome, project `imageweb`):**
   ```sql
@@ -213,7 +213,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 5b: option A applied, then a dry run (2026-12-14)
 
-- **Your decisions:** you asked for "Explain more first", then chose **"Yes, go with option A"** (delete the CLI-generated `vercel.json` so Vercel falls back to its standard Vite setup).
+- **Decision:** delete the CLI-generated `vercel.json` so Vercel falls back to its standard Vite setup (option A), after a fuller explanation.
 - **Done:** `vercel.json` deleted from the **staging copy only**. A backup of the CLI-generated file is at `~/Projects/imageweb/deploy-staging/vercel.json.cli-generated-2026-12-14.bak`. Your real repo is untouched (still the same 8 changes).
 - **Check run:** `vercel deploy --dry`. Its own help says it inspects the detected framework and files "without uploading or creating a deployment". Nothing was uploaded or deployed.
 - **Good result, the `.env` check you were promised:** 23 files would be uploaded (about 262 KB). **No `.env` file is among them.** The CLI ignores `.env.local`, `.gitignore` and `.vercel`.
@@ -225,7 +225,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 5c: one-line `vercel.json` forces Vite (2026-12-14)
 
-- **Your decision:** "Yes, one-line file" (chosen over changing the Vercel project setting).
+- **Decision:** use a one-line `vercel.json` that sets the framework to Vite (chosen over changing the Vercel project setting).
 - **Done, in the staging copy only:** `vercel.json` now contains just `{ "framework": "vite" }`.
 - **Checked with `vercel deploy --dry` (nothing uploaded):** framework now **Vite**. 24 files would be uploaded (the extra one is this `vercel.json`). Still no `.env` file; the CLI ignores `.env.local`, `.gitignore` and `.vercel`.
 - **Nothing changed on Vercel's side**, and your real repo is untouched (same 8 changes).
@@ -233,7 +233,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 5d: `docs/`, `CONTEXT.md` and `backend/` left out of the upload (2026-12-14)
 
-- **Your decision:** "Yes, leave them out".
+- **Decision:** leave the `docs`, `CONTEXT.md` and `backend` folders out of the upload (`.vercelignore`).
 - **Done, in the staging copy only:** a `.vercelignore` file with three lines: `docs`, `CONTEXT.md`, `backend`. Your real repo, your worklogs and your backend are untouched (same 8 changes).
 - **Checked with `vercel deploy --dry` (nothing uploaded):** framework Vite, **16 files, about 112 KB**: `.vercelignore`, `README.md`, `eslint.config.js`, `index.html`, `package.json`, `package-lock.json`, `vite.config.js`, `vercel.json`, `public/favicon.svg` and the 7 files in `src/`. No `.env` file, nothing from `docs/`, `backend/` or `CONTEXT.md`.
 - **Consequence for Phase 2:** `backend/` is not uploaded, so when the `/tag` function is added the ignore list must change (the function would live in `api/`, per G5, or `backend/` must come back). Noted for then.
@@ -241,7 +241,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 6b: the two Supabase settings added to Vercel (2026-12-14)
 
-- **Your decision:** "Yes, set them" (chosen over pasting them in yourself).
+- **Decision:** Claude sets the two Supabase variables in Vercel (chosen over pasting them in by hand).
 - **Done:** `vercel env add` run four times from the staging folder, reading the two values from your real `.env` and passing them straight to the CLI. **The values were never printed or logged.** Only the names were read out first (`VITE_SUPABASE_URL`, 40 characters; `VITE_SUPABASE_ANON_KEY`, 46 characters).
 - **Where they now exist:** the Vercel project `imageweb`, in the **Production** and **Preview** environments (not Development). Verified with `vercel env ls`, which shows names and environments only: all four combinations are there.
 - **Why both environments:** so either kind of deploy gets the settings. They are baked into the site when Vercel builds it.
@@ -251,7 +251,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 7a: preview deploy chosen, staging re-synced, final dry run (2026-12-14)
 
-- **Your decision:** "Preview deploy" (chosen over a production deploy).
+- **Decision:** deploy as a preview (chosen over a production deploy).
 - **Staging re-synced** from your real project (the copy mechanism skips `.gitignore`, so the CLI's edits there stay). Differences afterwards: only the staging-only files (`.env.local`, `.vercel`, `.vercelignore`, `vercel.json`, and the CLI's own `.gitignore` lines). Your real repo is untouched (same 8 changes).
 - **Final dry run** (nothing uploaded): the first attempt failed with a network timeout reaching Vercel (an internet problem, not a project problem); the retry worked. Framework **Vite**, **16 files**, 112 KB, **no `.env` file**, nothing from `docs/`, `CONTEXT.md` or `backend/`.
 - **Read-only check of the project's settings** (`vercel api`, a GET request, nothing changed):
@@ -283,7 +283,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 7c: protection-bypass secret revoked (2026-12-14)
 
-- **Your decision:** "Yes, revoke it" (the secret `vercel curl` had created, see step 7b).
+- **Decision:** revoke the protection-bypass secret that `vercel curl` created (see step 7b).
 - **Checked first (read-only):** the project had **exactly one** bypass secret, scope "automation-bypass", created 2026-12-14 at 14:47, which is when `vercel curl` ran. Nothing else existed, so this was a clean undo. Its value was never printed; the metadata showed only that it is 32 characters long. It was also marked as exposed to the project as an environment variable, which the revoke removes.
 - **Done:** `vercel project protection disable imageweb --protection-bypass --protection-bypass-secret <secret>`, with the secret passed straight from Vercel's API response to the command and never shown. Vercel replied `protectionBypass: false`.
 - **Verified:** the project now has **0** bypass secrets. Protection setting unchanged (`all_except_custom_domains`). The production alias still answers HTTP 200 (public), and the deployment's own address still redirects to a Vercel sign-in (HTTP 302).
@@ -292,7 +292,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 8a: keep the link up, but behind a key (2026-12-14), options researched
 
-- **Your decision:** "yes keep it up but lets just set a key to access the site". The site stays up for the demo; visitors should need a key. **Nothing changed yet in this step:** only research.
+- **Decision:** keep the site up for the demo and require a key to get in. **Nothing changed yet in this step:** only research.
 - **Your plan (read-only check):** Vercel **Hobby**.
 - **What Vercel offers, from Vercel's docs (searched today):**
   - **Password Protection:** Pro and Enterprise only, so **not available on Hobby** (on Pro it is billed per project, about $20 a month per project; a legacy plan is $150 a month). Source: Vercel's Password Protection and pricing pages.
@@ -307,7 +307,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 8b: you asked whether a key is needed at all (2026-12-14)
 
-- **You said:** "actually is it not fine to leave as is, as there is no data". The gate build was **paused before any file was written**; staging and the live site are unchanged. (A background read of Vercel's middleware docs had been started and is no longer needed.)
+- **Question raised:** is a key needed at all, given there is no private data? The gate build was **paused before any file was written**; staging and the live site are unchanged. (A background read of Vercel's middleware docs had been started and is no longer needed.)
 - **Claude's answer:** mostly yes, for a short demo. There are no accounts, no logins, no personal records, and nothing to delete or list. What "no data" does NOT cover:
   1. **Anyone can upload files** into your Supabase bucket (insert stays open, ADR 0002). Possible results: junk or unwanted images shown in your gallery, someone using your free storage as hosting, and content you did not choose appearing under your project.
   2. **Free-tier limits:** your Supabase project already needed a restore today. Heavy traffic or uploads on the free plan could pause it again during a demo.
@@ -319,7 +319,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 8c: confirmed, the site stays public with no key (2026-12-14)
 
-- **Your decision:** "Yes, leave it". This confirms the leaning in step 8b: **no key, no gate**. The site stays public at `https://imageweb-sooty.vercel.app` for the demo.
+- **Decision:** leave the site as it is: **no key, no gate**. This confirms the leaning in step 8b. The site stays public at `https://imageweb-sooty.vercel.app` for the demo.
 - **Nothing changed:** no gate file, no new Vercel settings, no redeploy. Staging, the live deployment and your real repo (same 8 changes) are as they were after step 7c.
 - **Accepted risks (from 8b):** anyone with the link can upload photos; free-tier limits could pause Supabase again; the 8 gallery photos are viewable by anyone with the link.
 - **Your cheap steps:** share the link only with demo attendees, check the gallery right before presenting, and take the site down afterwards (G3, needs your yes; `vercel remove`).
@@ -346,7 +346,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 10: Delete turned back on, at your request (2026-12-14)
 
-- **Your decision:** "nah i want delete to work" (rejecting the options to hide the button or show a message; this chose "turn the permissions back on"). This **reverses step 3** (the drop) and supersedes the "no delete" part of ADR 0002; recorded as [adr/0003-public-key-may-delete-again.md](adr/0003-public-key-may-delete-again.md).
+- **Decision:** turn the Delete permissions back on (rejecting the options to hide the button or show a message). This **reverses step 3** (the drop) and supersedes the "no delete" part of ADR 0002; recorded as [adr/0003-public-key-may-delete-again.md](adr/0003-public-key-may-delete-again.md).
 - **Claude's recommendation was against this** while the link is public, because anyone with the link can delete every photo. You chose it anyway; it is your call and it is recorded as accepted.
 - **Safeguard first (G2's extra step):** the 6 photos stored in Supabase were copied to `~/Projects/imageweb/photo-backup-2026-12-14/` (outside the repo, no `.env`). The other 3 gallery photos are placeholder images from an outside service, so there is nothing of yours to copy. **All 6 files are byte-for-byte identical (same checksum): the same test picture under different names.**
 - **Run in your Supabase SQL editor (your Chrome):**
@@ -368,7 +368,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 11: you asked again about a code for the site (2026-12-14), options only
 
-- **You asked:** "is it possible to set it up that only people with a code can get into the site". This came after Delete was turned back on (step 10), so it supersedes the "leave it, no key" decision of step 8c **only if you choose a route**. Nothing was built or changed in this step.
+- **Question raised:** can the site be limited to people with a code? This came after Delete was turned back on (step 10), so it supersedes the "leave it, no key" decision of step 8c **only if you choose a route**. Nothing was built or changed in this step.
 - **Options given:**
   - **A. A gate file in the site (Routing Middleware).** From Vercel's docs (read by a helper agent): file `middleware.js` at the project root is picked up with no `vercel.json` setting; a default-exported function receives a standard `Request`; `next()` from the package `@vercel/functions` lets a request continue; available on all plans; runs on Node.js by default. **The docs do NOT say:** how to send a 401 with a `WWW-Authenticate` header (no example), anything specific to Vite, whether `process.env` is available, or any Hobby limits. So it needs a real test after deploying. It needs one package installed in the **staging copy only**, and you type the code yourself with `vercel env add`.
   - **B. Vercel Password Protection:** Pro only (about $20 a month per project); not on your Hobby plan.
@@ -379,7 +379,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 12: route C chosen, a shareable link (2026-12-14), research
 
-- **Your decision:** "yeah a sharable link would do" (chosen over a gate file, Pro password or a real login).
+- **Decision:** use a shareable link (chosen over a gate file, a Pro password or a real login).
 - **Facts found (Vercel docs and a community thread; read-only research):**
   - A link is created **in the Vercel dashboard only**: project, Deployments, pick the deployment, **Share**, "Anyone with the link", **Copy Link**. The docs say to use that copied URL, not the one in the address bar. There is no CLI command for it.
   - **Hobby: one shareable link per account in total.**
@@ -394,7 +394,7 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 12b: protection widened to all deployments, the site is now private (2026-12-14)
 
-- **Your decision:** "Yes, try it".
+- **Decision:** widen Deployment Protection to all addresses and try the shareable link again.
 - **Done (a settings change on your Vercel project):** `vercel project protection enable imageweb --vercel-authentication --deployment-type all`. Vercel accepted it, so **Hobby does allow "All Deployments"** (the conflicting sources in step 12 are settled by this).
 - **Before:** `ssoProtection: all_except_custom_domains`. `imageweb-sooty.vercel.app` answered 200 (public); `imageweb-jb06.vercel.app` and the deployment's own address already redirected to a Vercel sign-in (302).
 - **After (anonymous requests, plain `curl`, nothing changed by checking):** all three addresses, `imageweb-sooty.vercel.app`, `imageweb-jb06.vercel.app` and `imageweb-1jhbnd4zi-jb06.vercel.app`, redirect to a Vercel sign-in (302). The site's JavaScript file also redirects (302), so nothing is served without a sign-in. Setting is now `ssoProtection: all`.
@@ -405,14 +405,14 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 12c: creating the shareable link in Chrome, stopped (2026-12-14)
 
-- **Your decision:** "You do it in Chrome" (rather than creating the link yourself).
+- **Decision:** Claude creates the shareable link in Chrome, rather than creating it by hand.
 - **What happened:** you were already signed in to Vercel in Chrome. The deployment's page (`vercel.com/jb06/imageweb/<deployment id>`) loaded, but **screenshots of Chrome time out in this setup**, so Claude could only work from the page structure. The page's **Share buttons have zero size on screen** (collapsed in the layout), clicking one opened nothing, and the only visible control was a "Deployment Actions" menu whose items could not be read. After several failed attempts the rule is to stop rather than keep clicking blind.
 - **Nothing was created or changed:** no link exists, no setting was touched. The Chrome tab was left open on the deployment page.
 - **Open:** you create the link yourself (steps in the reply: Deployment Actions or Share, "Anyone with the link", Copy Link), or tell Claude to try another way. The site stays private until a link exists.
 
 ### Step 12d: you suggested adding the person by email (2026-12-14)
 
-- **You said:** "i can just add him by email" (after pasting the plain site address, which is not a shareable link: it redirects anyone without access to a Vercel sign-in, checked with an anonymous request).
+- **Decision:** add the interviewer by email instead. The plain site address that was pasted earlier is not a shareable link: it redirects anyone without access to a Vercel sign-in (checked with an anonymous request).
 - **Research (Vercel docs and community posts):** Hobby accounts **cannot add team members** (that needs Pro: Developer seats $20 per user per month; Viewer seats free). The docs' "Sharing a Preview Deployment" page describes a **limited Hobby option: one collaborator at a time on preview deployments**. Not confirmed for production deployments such as this one. The invited person needs a **Vercel account** (free). The invite sends an email, so **you** send it, not Claude.
 - **Unverified:** exactly what access an invited person gets (deployment view only, or project settings and the environment variables with the Supabase values). Read the invite dialog before sending.
 - **Compared with the shareable link:** a link needs no account but is hard to find or create in this dashboard; an email invite needs the person to have an account and is limited to one person.
@@ -420,18 +420,18 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 13: commit everything, push, and pin on GitHub (2026-12-14)
 
-- **Your decision:** "also then lets push it all to github. and then we should make sure imageweb and gradepilot are pinned to the front page of my github". This replaces the earlier "nothing to github, I'll do it myself" (step 7 rule): you now asked Claude to do it. You also said "ill add his email later when im done" (the interviewer's access is yours to do later).
+- **Decision:** push everything to GitHub and make sure ImageWeb and GradePilot are pinned on the GitHub profile. This replaces the earlier rule that nothing goes to GitHub until reviewed (step 7). Adding the interviewer's email to Vercel is left for later.
 - **Checked first (read-only):** branch `main`, in sync with GitHub; no `.env` file tracked; no secrets in the files (the only "secret-looking" match in `package-lock.json` is a `sha512` package checksum); no personal email, Supabase project address or Vercel project IDs in the docs (only your GitHub username and the Vercel site address).
 - **Two local commits made** (history style kept short and lowercase): one for the code (`backend/server.js` and 5 files in `src/`: 6 files), one for the docs (`CONTEXT.md` and `docs/`: 7 files). Not included, on purpose: everything outside the repo (the Vercel staging copy with its `vercel.json`, `.vercelignore` and `.vercel`, the photo backup, the snapshots).
 - **Push: did not happen.** `git push origin main` failed with "could not read Username for https://github.com": no saved GitHub credentials in this environment (no credential helper, no SSH key, no `gh` tool). Claude does not enter logins. GitHub's `main` is unchanged. **You run `git push origin main` yourself.**
 - **Pinning:** a profile can pin up to **6 public repositories or gists, in total**, that you own or contributed to ([GitHub docs](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/pinning-items-to-your-profile)). It is done in the web page ("Customize your pins"); there is no command for it, and Claude does not do it for you. **ImageWeb is the repo named `project-1`** (public) and would show as "project-1" unless renamed. **No repository named GradePilot** was visible among your 10 public repos (`project-1`, `project-2`, CS230-Coursework, react-learning, cs50, CS335-java-coursework, two COVID trackers, spammer.py, python): it may be private, in an organisation, or under another name. **Open question for you.**
-- **Your answer:** "gradepilot is project -2 / imageweb is project-1". So **GradePilot = `project-2`** (public, last pushed 2026-07-04, no description) and **ImageWeb = `project-1`** (public, no description). Both are public, so both can be pinned. Pinned cards show the repo name and its description, so both currently show as plain "project-1" and "project-2" with nothing underneath.
+- **Repos:** GradePilot = `project-2` (public, last pushed 2026-07-04, no description) and ImageWeb = `project-1` (public, no description). Both are public, so both can be pinned. Pinned cards show the repo name and its description, so both currently show as plain "project-1" and "project-2" with nothing underneath.
 - **Before pushing (checklist given to you):** needs your GitHub login; your skim of the docs (they become public); then, before an interviewer opens it: a real README, a repo rename and descriptions, and a decision on whether the README links to the demo site (which is private right now).
 - **Suggestions, not done:** rename `project-1` to `imageweb` in GitHub's settings (old links redirect); replace the README, which is still the Vite template, before an interviewer opens the repo.
 
 ### Step 14: README, `.env.example`, and a review of both GitHub repos (2026-12-14)
 
-- **Your decisions:** "Yes, write the README and .env.example", "and then of course include our worklog and stuff", "dont push anything", "take a look at the repos as they are and let me know what we gotta change", "give me a line by line on how i can do that myself".
+- **Decisions:** write the README and `.env.example`, include the worklogs, push nothing, review both repos as they are and report what to change, and give a line-by-line self-service guide.
 - **Written, not committed (so you can review them first):** `README.md` (replaces the Vite template: what it does, how it fits together, run it locally, honest status, known limits, links to the docs, tech), `.env.example` (the two Supabase names, no values) and `backend/.env.example` (`VISION_API_KEY`, no value). Checked: `.env` and `backend/.env` are ignored by git, the example files are not, all links in the README point at files that exist, and the example files hold no values.
 - **README honesty points:** says the real Google Vision call has never run (no key) and that checks were by hand; says there is no login and that delete was turned on knowingly; says the live demo is access restricted ("ask if you would like to see it"), because the site is private right now.
 - **Nothing pushed.** Two local commits are still ahead of GitHub; the three files above are uncommitted.
@@ -443,15 +443,23 @@ Steps 3, 7 and 10 each change something outside this folder. None of them has be
 
 ### Step 15: clean-up before the push (2026-12-14)
 
-- **Your decisions:** "ok i think we can push everything to project 1, remove all the old stuff that isnt good". I asked what "old stuff" meant and you chose **"Only unused CSS"**. Rewriting GitHub's history was offered and **not** chosen, so all 11 old commits stay.
+- **Decisions:** push everything to `project-1` and remove the old unused material. Asked what "old stuff" meant, the choice was **only unused CSS**. Rewriting GitHub's history was offered and **not** chosen, so all 11 old commits stay.
 - **Removed from `src/App.css` (36 lines, 5 blocks):** `.navbar-logo`, `.nav-links` (and `.nav-links i`), the phone `@media` block for `.profile-photo`, `#addPhotoInput`, `.add-photo-button`. These were left over from the first mock-up; no component uses any of those names.
 - **Checked:** the computed style of every element on the page (34 elements) gives the **same fingerprint before and after** (`f4db2000`), and `npm run build` passes. The page looks identical.
 - **Commits (local, not pushed):** one for the CSS clean-up, one for the README and the two `.env.example` files, then the docs commit. **Push still needs your login** (git has no GitHub credentials here).
 - **Seen in passing:** the gallery currently shows 3 photos (the July samples, tags car/bike, tea/coffee, beach/sunset). The test uploads from earlier are gone.
 
+### Step 16: GitHub upload, README wording, and the "grill" on the original decisions (2026-12-14)
+
+- **Decisions:** upload through the GitHub website instead of `git push`; Claude fills the GitHub pages in Chrome and the owner clicks Commit; keep the history and remove no files; and reword the README so the Vision call reads as "still in development", which is simply what the project is.
+- **GitHub result:** `project-1` holds all 27 files, each identical to the local commit by git fingerprint. It took 5 web commits. Local and GitHub histories now differ (same content), so a plain `git push` from this computer would be rejected until they are synced.
+- **README:** changed "Not yet proven ... because no key was available while building" to "Still in development ... has not yet been run against the live Vision API". Local file edited (uncommitted); GitHub's edit page was filled and waits for your Commit click.
+- **Grill on the first 9 commits:** 13 questions in two rounds. The decisions, their reasons and their costs are recorded in `docs/original-decisions.md`.
+- **Found in the old history:** `backend/data/users.json` (first commit) holds your name, email and a plain-text test password (`123456`). It is a throwaway test login, so it stays; history was not rewritten.
+
 ### Rule added by you (2026-12-14): nothing goes to GitHub
 
-You said: "nothing to github ill look through everything first and then do it myself."
+Rule: nothing goes to GitHub until everything has been reviewed (superseded in step 13).
 - **No push, no commit, no PR, no GitHub integration** from Claude. You will do any GitHub step yourself after your review.
 - **For the Vercel steps:** `vercel link` and `vercel deploy` can offer to connect a Git repository. Claude answers **no** to any such prompt. The deploy uploads this folder directly through the CLI and does not use GitHub (G8).
 - This matches the earlier rule "no committing until I review everything" (B1), and extends it to pushing.
@@ -606,7 +614,7 @@ Four test photos were created during testing (`claude-test-1` to `-5`, plus a fi
 |---|---|
 | **Vision API key** | Not in `backend/.env`. Real tagging has never run. This blocks: `/tag` against real Vision, real tags saved on upload, the full end-to-end test |
 | The real file picker | Only you can open it; the browser pane can't |
-| Checkpoint commit of the tagging work | Drafted in frontend-worklog section 3. **On hold: you said no commits until you've reviewed** |
+| Checkpoint commit of the tagging work | Drafted in frontend-worklog section 3. **On hold: no commits until everything has been reviewed** |
 | ESLint `process` error in `backend/server.js` | Left alone; would also affect `api/tag.js` (G10) |
 | Unused template CSS (`.nav-links`, `.profile-photo`, `#addPhotoInput`, `.add-photo-button`, `.navbar-logo`), and the README | Left alone |
 | Your review of everything | Pending |
@@ -622,45 +630,46 @@ Four test photos were created during testing (`claude-test-1` to `-5`, plus a fi
 
 ## B14. Decisions on deploying, in the order you made them (2026-12-14)
 
-Every answer you gave about getting ImageWeb live, in your own words where short, with what it led to. Claude's recommendations that you did not answer separately are not listed here: see A4.
+Every decision about getting ImageWeb live, with what it led to. Claude's recommendations that you did not answer separately are not listed here: see A4.
 
-| # | When | You said | What it decided | Result |
-|---|---|---|---|---|
-| 1 | Start | "can we get this live with vercell?" | Put the site on Vercel | Claude explained the plan and the security risk |
-| 2 | Q1 | "i just need it live for a demo" | The purpose is a demo, so a public link for a limited time | Led to G1 to G3 |
-| 3 | Q2 | "yeah" | Front end first, `/tag` function afterwards | Phase 1 and Phase 2 (G4) |
-| 4 | Q3 | "ok cool" | Run locally with a small Vite proxy setting once `TAG_URL` becomes `/api/tag` | Not built yet |
-| 5 | Q4 | "yeah lets build the log of all our desicions so far" | This file | Parts A and B written |
-| 6 | Grill rule | "if we dont have desicions made for certain thing you can make up questions and answers using the /mattpocock-skills:grill-with-docs" | Claude may propose answers to open questions, to be confirmed | Questions G1 to G11 |
-| 7 | G1 to G11 | "yeah confirm all of them" | All 11 proposed answers are yours | A4 marked CONFIRMED; ADR 0002 written |
-| 8 | Supabase | "Yes, drop them" | Drop the delete and list permissions | Done: only insert, read and upload remain |
-| 9 | Waiting | "Yes, keep waiting" and "Will do" | Wait for the Supabase restore; you tell Claude when it is healthy | "good now" |
-| 10 | CLI | "Yes, install it" | Install the Vercel CLI globally | Vercel CLI 69.1.0 |
-| 11 | Rule | "nothing to github ill look through everything first and then do it myself" | No push, PR or GitHub link from Claude; you push after your review | Linked in a git-free staging copy |
-| 12 | Sign-in | "I'll sign in" and "loggin in" | You sign in to Vercel yourself | Signed in as `kingjacob2020` |
-| 13 | Link | "yh" | Run `vercel link` | New Vercel project `imageweb` linked (in staging) |
-| 14 | vercel.json | "Explain more first", then "Yes, go with option A" | Delete the CLI-generated `vercel.json` | Done in staging; did not fully work (see A7, step 5b) |
-| 14v | Clean-up | "push everything to project 1, remove all the old stuff that isnt good" | Remove only the unused CSS; keep all history; push is yours to run | 5 unused blocks removed, look unchanged (step 15) |
-| 14u | README | "Yes, write the README and .env.example ... include our worklog and stuff ... dont push anything" | Write README, `.env.example` and `backend/.env.example`, linking the worklogs; review both repos; push nothing | Written and left uncommitted; both repos reviewed and clean (step 14) |
-| 14t | Repos | "gradepilot is project -2 / imageweb is project-1" | GradePilot is `project-2`, ImageWeb is `project-1` | Both public and pinnable; names and descriptions still to improve (step 13) |
-| 14s | GitHub | "lets push it all to github" and "make sure imageweb and gradepilot are pinned" | Commit everything and push; pin both repos on your profile | Committed locally (2 commits); push needs your login, so you run it; pinning is a web step (step 13) |
-| 14r | Who to add | "thats the email there" (pasted the interviewer's email) | The person to give access to is the interviewer who will view the demo; the address was given in chat and is deliberately not stored in this repo | You add him in Vercel yourself; Claude sends and books nothing |
-| 14q | Access route | "i can just add him by email" | Give one person access by email instead of a link | Researched (step 12d); you do it, not yet done |
-| 14p | Link | "You do it in Chrome" | Claude creates the shareable link in your Chrome | Stopped: Chrome buttons not usable blind (step 12c); no link yet |
-| 14o | Protection | "Yes, try it" | Widen Deployment Protection to all deployments | Accepted on Hobby; site is now private until a shareable link is made (step 12b) |
-| 14n | Access route | "yeah a sharable link would do" | Use a Vercel shareable link as the way in | Researched (step 12); protection widening awaits your yes |
-| 14m | Access (again) | "is it possible to set it up that only people with a code can get into the site" | Ask for a code gate | Options laid out (step 11); route not chosen yet |
-| 14l | Delete | "nah i want delete to work" | Turn the delete and list permissions back on, even with the public link | Done and tested for real (step 10); ADR 0003 |
-| 14k | Testing | "test the site to make sure all features work / i was checking and delete doesnt work" | Test every feature on the live site | Done (step 9): all pass except Delete, which is refused by design and fails silently |
-| 14j | Access | "Yes, leave it" | Confirmed: leave the site public, no key | Final. No gate built (step 8c) |
-| 14i | Access | "actually is it not fine to leave as is, as there is no data" | Reconsider the key: leave the site as it is (public, no gate) | Leaning, confirmed in 14j (step 8b); no gate built |
-| 14h | Access | "yes keep it up but lets just set a key to access the site" | Keep the production link up for the demo, but require a key to open it | Researched (step 8a); route not chosen yet |
-| 14g | Cleanup | "Yes, revoke it" | Revoke the protection-bypass secret that `vercel curl` created | Done: 0 secrets left (step 7c) |
-| 14f | Deploy | "Yes, deploy preview" | Run the deploy from staging | Built and live, but as the PRODUCTION deployment, publicly reachable at `imageweb-sooty.vercel.app` (step 7b) |
-| 14e | Deploy type | "Preview deploy" | Prepare a preview deploy, not production | Staging re-synced, dry run clean; protection found ON (step 7a) |
-| 14d | Settings | "Yes, set them" | Claude copies the two Supabase values from your `.env` into the Vercel project (Production and Preview), never printing them | Done (step 6b) |
-| 14c | Upload | "Yes, leave them out" | Exclude `docs/`, `CONTEXT.md` and `backend/` from the upload with a staging `.vercelignore` | Dry run: 16 files, no `.env`, no docs (step 5d) |
-| 14b | Framework | "Yes, one-line file" | Force Vite with `{ "framework": "vite" }` in staging, not a Vercel setting change | Dry run now shows Vite (step 5c) |
-| 15 | Docs | "please make sure you are documenting all my desicions" | Every decision of yours is logged here | This table |
+| # | When | What it decided | Result |
+|---|---|---|---|
+| 1 | Start | Put the site on Vercel | Claude explained the plan and the security risk |
+| 2 | Q1 | The purpose is a demo, so a public link for a limited time | Led to G1 to G3 |
+| 3 | Q2 | Front end first, `/tag` function afterwards | Phase 1 and Phase 2 (G4) |
+| 4 | Q3 | Run locally with a small Vite proxy setting once `TAG_URL` becomes `/api/tag` | Not built yet |
+| 5 | Q4 | This file | Parts A and B written |
+| 6 | Grill rule | Claude may propose answers to open questions, to be confirmed | Questions G1 to G11 |
+| 7 | G1 to G11 | All 11 proposed answers are yours | A4 marked CONFIRMED; ADR 0002 written |
+| 8 | Supabase | Drop the delete and list permissions | Done: only insert, read and upload remain |
+| 9 | Waiting | Wait for the Supabase restore; you tell Claude when it is healthy | "good now" |
+| 10 | CLI | Install the Vercel CLI globally | Vercel CLI 69.1.0 |
+| 11 | Rule | No push, PR or GitHub link from Claude; you push after your review | Linked in a git-free staging copy |
+| 12 | Sign-in | You sign in to Vercel yourself | Signed in as `kingjacob2020` |
+| 13 | Link | Run `vercel link` | New Vercel project `imageweb` linked (in staging) |
+| 14 | vercel.json | Delete the CLI-generated `vercel.json` | Done in staging; did not fully work (see A7, step 5b) |
+| 14w | History | Keep all old commits on GitHub; no files left to remove; old test login stays readable in history | Nothing deleted (step 16) |
+| 14v | Clean-up | Remove only the unused CSS; keep all history; push is yours to run | 5 unused blocks removed, look unchanged (step 15) |
+| 14u | README | Write README, `.env.example` and `backend/.env.example`, linking the worklogs; review both repos; push nothing | Written and left uncommitted; both repos reviewed and clean (step 14) |
+| 14t | Repos | GradePilot is `project-2`, ImageWeb is `project-1` | Both public and pinnable; names and descriptions still to improve (step 13) |
+| 14s | GitHub | Commit everything and push; pin both repos on your profile | Committed locally (2 commits); push needs your login, so you run it; pinning is a web step (step 13) |
+| 14r | Who to add | The person to give access to is the interviewer who will view the demo; the address was given in chat and is deliberately not stored in this repo | You add him in Vercel yourself; Claude sends and books nothing |
+| 14q | Access route | Give one person access by email instead of a link | Researched (step 12d); you do it, not yet done |
+| 14p | Link | Claude creates the shareable link in your Chrome | Stopped: Chrome buttons not usable blind (step 12c); no link yet |
+| 14o | Protection | Widen Deployment Protection to all deployments | Accepted on Hobby; site is now private until a shareable link is made (step 12b) |
+| 14n | Access route | Use a Vercel shareable link as the way in | Researched (step 12); protection widening awaits your yes |
+| 14m | Access (again) | Ask for a code gate | Options laid out (step 11); route not chosen yet |
+| 14l | Delete | Turn the delete and list permissions back on, even with the public link | Done and tested for real (step 10); ADR 0003 |
+| 14k | Testing | Test every feature on the live site | Done (step 9): all pass except Delete, which is refused by design and fails silently |
+| 14j | Access | Confirmed: leave the site public, no key | Final. No gate built (step 8c) |
+| 14i | Access | Reconsider the key: leave the site as it is (public, no gate) | Leaning, confirmed in 14j (step 8b); no gate built |
+| 14h | Access | Keep the production link up for the demo, but require a key to open it | Researched (step 8a); route not chosen yet |
+| 14g | Cleanup | Revoke the protection-bypass secret that `vercel curl` created | Done: 0 secrets left (step 7c) |
+| 14f | Deploy | Run the deploy from staging | Built and live, but as the PRODUCTION deployment, publicly reachable at `imageweb-sooty.vercel.app` (step 7b) |
+| 14e | Deploy type | Prepare a preview deploy, not production | Staging re-synced, dry run clean; protection found ON (step 7a) |
+| 14d | Settings | Claude copies the two Supabase values from your `.env` into the Vercel project (Production and Preview), never printing them | Done (step 6b) |
+| 14c | Upload | Exclude `docs/`, `CONTEXT.md` and `backend/` from the upload with a staging `.vercelignore` | Dry run: 16 files, no `.env`, no docs (step 5d) |
+| 14b | Framework | Force Vite with `{ "framework": "vite" }` in staging, not a Vercel setting change | Dry run now shows Vite (step 5c) |
+| 15 | Docs | Every decision of yours is logged here | This table |
 
 **Decisions still open** (nothing is decided until you answer): who creates the shareable link (you, or Claude in your Chrome if you ask), when to take the site down after the demo (G3), and Phase 2 (real tagging, needs a Vision key).
