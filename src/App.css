@@ -47,11 +47,6 @@ nav {
 	vertical-align: middle;
 }
 
-.navbar-logo {
-  height: 40px;
-  width: auto;
-}
-
 .search {
 	background: #fafafa;
 	height: 40px;
@@ -68,29 +63,6 @@ nav {
 
 .search::placeholder {
 	color: #737373;
-}
-
-.nav-links {
-	display: grid;
-	grid-template-columns: 1fr 1fr 1fr 1fr;
-}
-
-.nav-links i {
-	transform: scale(1.6);
-	color: #252525;
-}
-
-@media screen and (max-width: 600px) {
-	.profile-photo {
-		width: 5em;
-		height: 5em;
-		margin-top: 3em;
-		margin-right: 2em;
-	}
-}
-
-#addPhotoInput {
-	display: none;
 }
 
 .upload-row {
@@ -124,14 +96,6 @@ nav {
 
 .upload-failed {
   color: #b3261e;
-}
-
-.add-photo-button {
-	transform: scale(3);
-	position: fixed;
-	bottom: 5em;
-	right: 7em;
-	cursor: pointer;
 }
 
 .gallery {
