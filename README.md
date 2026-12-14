@@ -66,7 +66,7 @@ This is honest about what has and has not been proven.
 
 **Checked by hand in a browser:** upload, newest-first order, search, tag chips, delete, empty states, upload failure messages, the fallback to `untagged` when the server is down or a photo is too large, and the phone, tablet and desktop layouts.
 
-**Not yet proven:** the real Google Vision call. The code is written and its error paths are tested, but it has not run against the live Vision API because no key was available while building. The confidence cut-off (0.7) is a starting point, not a measured value. There are no automated tests.
+**Still in development:** the real Google Vision call. The code is written and its error paths are tested, but it has not yet been run against the live Vision API. The confidence cut-off (0.7) is a starting point, not a measured value. There are no automated tests yet.
 
 **Known limits**
 - The tagging address is hard coded to `http://localhost:3000/tag`, so a deployed copy needs the tagging code moved to a server route first.
