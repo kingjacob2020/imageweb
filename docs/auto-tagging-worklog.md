@@ -102,7 +102,7 @@ No features beyond your four steps will be added.
    - Node v24.22.2 has `fetch` built in, so no HTTP package was needed.
    - `backend/node_modules` was already installed.
 3. **Step 1.** Claude wrote `POST /tag`, ran `node --check`, and smoke-tested the two paths that don't need a key: an empty body gives 400, and no key gives 500.
-4. **Project goal.** Claude described the goal back to you and you confirmed it, adding "we accept tags off confidence score". That is the `MIN_SCORE` filter.
+4. **Project goal.** The goal was described back and confirmed, with the addition that tags are accepted off the confidence score. That is the `MIN_SCORE` filter.
 5. **Grilling session** (`/grill-with-docs`). Claude asked nine design questions and you accepted all the recommendations. They're listed in section 5.
 6. **Docs.** Claude wrote the `CONTEXT.md` glossary and ADR 0001.
 7. **Steps 3 and 4.** Claude changed `Upload.jsx` and `Gallery.jsx`.
@@ -148,7 +148,7 @@ This table is the short version. The full questions, with every option, code sam
 
 | Q | Question | Your decision | Why |
 |---|---|---|---|
-| Q1 | Pace for steps 2 to 4 | Build all three in one go, then explain each step with its own test checklist | You asked to "go through it all fully". Step 3 doesn't depend on step 2 passing, because a `/tag` failure falls back to `untagged`. |
+| Q1 | Pace for steps 2 to 4 | Build all three in one go, then explain each step with its own test checklist | The aim was to go through it all fully. Step 3 doesn't depend on step 2 passing, because a `/tag` failure falls back to `untagged`. |
 | Q2 | Is step 1 too complicated? | Keep it as it is | Each extra construct (`try/catch`, `let`, `?.`, `\|\| []`, status codes) handles one specific failure, and taking any out makes the endpoint crash instead of failing cleanly. |
 | Q3 | Vocabulary and edge cases | Use **Photo, Label, Tag, Untagged**. Nothing confident enough means `untagged`, the same as a failure. Searching `tag` matching untagged photos is acceptable. Photos already uploaded stay untagged. | It gives everyone one word per idea, and each edge case now has a known answer. Re-tagging old photos would be a separate feature. |
 | Q4 | Base64 in the browser | `await file.bytes()` then `bytes.toBase64()` | Two lines with no prefix to strip, compared with about 10 lines of `FileReader` and `new Promise`. Your browsers are up to date (Chrome 158, Firefox 160). |
