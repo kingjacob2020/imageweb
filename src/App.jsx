@@ -21,7 +21,7 @@ function App() {
       <Nav query={query} onSearch={handleSearch} />
       <div className="container">
       <Upload onUploadComplete={handleUploadComplete} />
-      <Gallery query={query} refreshCount={refreshCount} />
+      <Gallery query={query} refreshCount={refreshCount} onTagClick={handleSearch} />
       </div>
     </div>
   );
